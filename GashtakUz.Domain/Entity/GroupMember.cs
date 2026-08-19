@@ -13,5 +13,6 @@ namespace GashtakUz.Domain.Entity
         public User User { get; set; } = null!;
         public Group Group { get; set; } = null!;
         public Role Role { get; set; } = null!;
+        public ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
     }
 }

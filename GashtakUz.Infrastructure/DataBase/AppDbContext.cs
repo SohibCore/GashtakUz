@@ -114,10 +114,12 @@ namespace GashtakUz.Infrastructure.DataBase
                 .ValueGeneratedOnAdd();
 
                 entity.Property(x => x.AbsenceFine)
-                .HasColumnName("ABSENCE_FINE");
+                .HasColumnName("ABSENCE_FINE")
+                .IsUnicode(true);
 
                 entity.Property(x => x.LateFine)
-                .HasColumnName("LATE_FINE");
+                .HasColumnName("LATE_FINE")
+                .IsUnicode(true);
 
                 entity.Property(x => x.GracePeriodMinutes)
                 .HasColumnName("GRACE_PERIOD_MINUTES");
@@ -125,6 +127,185 @@ namespace GashtakUz.Infrastructure.DataBase
                 entity.HasOne(x => x.Group)
                 .WithMany(x => x.PenaltyRules)
                 .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Penalty>(entity =>
+            {
+                entity.ToTable("SYS_PENALTY");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                .HasColumnName("ID")
+                .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.Amount)
+                .HasColumnName("AMOUNT")
+                .HasColumnType("decimal(18,2)");
+
+                entity.Property(x => x.IsPaid)
+                .HasColumnName("IS_PAID");
+
+                entity.Property(x => x.PaidDate)
+                .HasColumnName("PAID_DATE");
+
+                entity.Property(x => x.Reason)
+                .HasConversion<string>()
+                .HasMaxLength(50);
+
+                entity.HasOne(x => x.Attendance)
+                    .WithOne()
+                    .HasForeignKey<Penalty>(x => x.AttendanceId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Meeting>(entity =>
+            {
+                entity.ToTable("SYS_MEETING");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                .HasColumnName("ID")
+                .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.Title)
+                .HasColumnName("TITLE")
+                .IsRequired(false);
+
+                entity.Property(x => x.ScheduledDate)
+                .HasColumnName("SCHEDULED_DATE");
+
+                entity.Property(x => x.MeetingStatus)
+                .HasColumnName("MEETING_STATUS")
+                .HasConversion<string>();
+
+                entity.Property(x => x.GroupId)
+                .HasColumnName("GROUP_ID");
+
+                entity.HasOne(x => x.Group)
+                .WithMany(x => x.Meetings)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasMany(x => x.Attendances)
+                .WithOne(x => x.Meeting)
+                .HasForeignKey(x => x.MeetingId)
+                .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<GroupMember>(entity =>
+            {
+                entity.ToTable("SYS_GROUP_MEMBER");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                .HasColumnName("ID")
+                .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.UserId)
+                .HasColumnName("USER_ID");
+
+                entity.Property(x => x.GroupId)
+                .HasColumnName("GROUP_ID");
+
+                entity.Property(x => x.RoleId)
+                .HasColumnName("ROLE_ID");
+
+                entity.Property(x => x.JoinedAt)
+                .HasColumnName("JOINED_AT");
+
+                entity.HasOne(x => x.User)
+                .WithMany(x => x.GroupMembers)
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Group)
+                .WithMany(x => x.GroupMembers)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Role)
+                .WithMany(x => x.GroupMembers)
+                .HasForeignKey(x => x.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Group>(entity =>
+            {
+                entity.ToTable("SYS_GROUP");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                .HasColumnName("ID")
+                .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.Name)
+                .HasColumnName("NAME")
+                .HasMaxLength(100);
+
+                entity.Property(x => x.Description)
+                .HasColumnName("DESCRIPTION")
+                .HasMaxLength(500)
+                .IsRequired(false);
+
+                entity.Property(x => x.Image)
+                .HasColumnName("IMAGE")
+                .IsRequired(false);
+
+                entity.HasMany(x => x.GroupMembers)
+                .WithOne(x => x.Group)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasMany(x => x.Meetings)
+                .WithOne(x => x.Group)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasMany(x => x.PenaltyRules)
+                .WithOne(x => x.Group)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Attendance>(entity =>
+            {
+                entity.ToTable("SYS_ATTENDANCE");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                .HasColumnName("ID")
+                .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.MeetingId)
+                .HasColumnName("MEETING_ID");
+
+                entity.Property(x => x.GroupMemberId)
+                .HasColumnName("GROUP_MEMBER_ID");
+
+                entity.Property(x => x.AttendanceStatus)
+                .HasConversion<string>();
+
+                entity.Property(x => x.ArrivalTime)
+                .HasColumnName("ARRIVAL_TIME");
+
+                entity.Property(x => x.Note)
+                .HasColumnName("NOTE")
+                .IsRequired(false);
+
+                entity.HasOne(x => x.Meeting)
+                .WithMany(x => x.Attendances)
+                .HasForeignKey(x => x.MeetingId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.GroupMember)
+                .WithMany(x => x.Attendances)
+                .HasForeignKey(x => x.GroupMemberId)
                 .OnDelete(DeleteBehavior.Restrict);
             });
         }
