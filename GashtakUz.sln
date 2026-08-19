@@ -1,0 +1,54 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GashtakUz.Api", "GashtakUz\GashtakUz.Api.csproj", "{CFC1A73E-E080-4F58-9B1B-2D75E97B2951}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GashtakUz.Application", "GashtakUz.Application", "{CD91B1BF-49E6-48F4-9FE0-D55FCF6F5F88}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GashtakUz.Domain", "GashtakUz.Domain", "{B85976C5-DD11-447E-A529-A2233237C5C1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GashtakUz.Infrastructure", "GashtakUz.Infrastructure", "{64296107-A5AF-4BF3-A73A-0F284620C6C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GashtakUz.Application", "GashtakUz.Application\GashtakUz.Application.csproj", "{9905949C-A13D-41E7-B461-79220A84993A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GashtakUz.Domain", "GashtakUz.Domain\GashtakUz.Domain.csproj", "{11E49477-602C-4121-87CD-21E6E076C015}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GashtakUz.Infrastructure", "GashtakUz.Infrastructure\GashtakUz.Infrastructure.csproj", "{BC3FEDD4-6017-48B9-89DA-C6742FA78979}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CFC1A73E-E080-4F58-9B1B-2D75E97B2951}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFC1A73E-E080-4F58-9B1B-2D75E97B2951}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFC1A73E-E080-4F58-9B1B-2D75E97B2951}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFC1A73E-E080-4F58-9B1B-2D75E97B2951}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9905949C-A13D-41E7-B461-79220A84993A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9905949C-A13D-41E7-B461-79220A84993A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9905949C-A13D-41E7-B461-79220A84993A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9905949C-A13D-41E7-B461-79220A84993A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11E49477-602C-4121-87CD-21E6E076C015}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11E49477-602C-4121-87CD-21E6E076C015}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11E49477-602C-4121-87CD-21E6E076C015}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11E49477-602C-4121-87CD-21E6E076C015}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC3FEDD4-6017-48B9-89DA-C6742FA78979}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC3FEDD4-6017-48B9-89DA-C6742FA78979}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC3FEDD4-6017-48B9-89DA-C6742FA78979}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC3FEDD4-6017-48B9-89DA-C6742FA78979}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9905949C-A13D-41E7-B461-79220A84993A} = {CD91B1BF-49E6-48F4-9FE0-D55FCF6F5F88}
+		{11E49477-602C-4121-87CD-21E6E076C015} = {B85976C5-DD11-447E-A529-A2233237C5C1}
+		{BC3FEDD4-6017-48B9-89DA-C6742FA78979} = {64296107-A5AF-4BF3-A73A-0F284620C6C0}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6EC19B4B-D98F-4690-A94C-0FEC3E16EADD}
+	EndGlobalSection
+EndGlobal

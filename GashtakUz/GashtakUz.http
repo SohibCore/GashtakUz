@@ -1,0 +1,6 @@
+@GashtakUz_HostAddress = http://localhost:5090
+
+GET {{GashtakUz_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
