@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MediatR" Version="14.2.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.30">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -15,7 +16,34 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Attendances\Commands\" />
+    <Folder Include="Attendances\Dtos\" />
+    <Folder Include="Attendances\Queries\" />
+    <Folder Include="GroupMembers\Commands\" />
+    <Folder Include="GroupMembers\Dtos\" />
+    <Folder Include="GroupMembers\Queries\" />
+    <Folder Include="Groups\Commands\" />
+    <Folder Include="Groups\Dtos\" />
+    <Folder Include="Groups\Queries\" />
+    <Folder Include="Meetings\Commands\" />
+    <Folder Include="Meetings\Dtos\" />
+    <Folder Include="Meetings\Queries\" />
+    <Folder Include="Penalties\Commands\" />
+    <Folder Include="Penalties\Dtos\" />
+    <Folder Include="Penalties\Queries\" />
+    <Folder Include="PenaltyRules\Commands\" />
+    <Folder Include="PenaltyRules\Dtos\" />
+    <Folder Include="PenaltyRules\Queries\" />
+    <Folder Include="Roles\Commands\" />
+    <Folder Include="Roles\Dtos\" />
+    <Folder Include="Roles\Queries\" />
+    <Folder Include="Users\Commands\UpdateUser\" />
+    <Folder Include="Users\Queries\" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\GashtakUz.Domain\GashtakUz.Domain.csproj" />
+    <ProjectReference Include="..\GashtakUz.Infrastructure\GashtakUz.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
