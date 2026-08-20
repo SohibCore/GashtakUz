@@ -37,8 +37,6 @@
     <Folder Include="Roles\Commands\" />
     <Folder Include="Roles\Dtos\" />
     <Folder Include="Roles\Queries\" />
-    <Folder Include="Users\Commands\UpdateUser\" />
-    <Folder Include="Users\Queries\" />
   </ItemGroup>
 
   <ItemGroup>

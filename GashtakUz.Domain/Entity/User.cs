@@ -13,7 +13,7 @@ namespace GashtakUz.Domain.Entity
         public string PhoneNumber { get; set; } = null!;
         public string Email { get; set; } = null!;
         public Status Status { get; set; }
-        public string? ProfileImage { get; set; } = null!;
+        public string? ProfileImage { get; set; } 
 
         public ICollection<GroupMember> GroupMembers { get; set; } = new List<GroupMember>();
     }

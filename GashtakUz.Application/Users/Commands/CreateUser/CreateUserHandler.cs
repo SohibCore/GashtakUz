@@ -2,6 +2,7 @@
 using GashtakUz.Domain.Entity;
 using GashtakUz.Application.Users.Dtos;
 using GashtakUz.Infrastructure.DataBase;
+using GashtakUz.Domain.Enums;
 
 namespace GashtakUz.Application.Users.Commands.CreateUser
 {
@@ -23,6 +24,7 @@ namespace GashtakUz.Application.Users.Commands.CreateUser
                 PhoneNumber = reuqest.dto.PhoneNumber,
                 Email = reuqest.dto.Email,
                 ProfileImage = reuqest.dto.ProfileImage,
+                Status = Status.CREATED,
 
                 CreatedAt = DateTime.UtcNow,
                 CreateUserId = null

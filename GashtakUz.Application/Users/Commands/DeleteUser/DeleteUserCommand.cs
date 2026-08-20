@@ -2,5 +2,5 @@
 
 namespace GashtakUz.Application.Users.Commands.DeleteUser
 {
-    public record DeleteUserCommand(long Id) : IRequest<long>;
+    public record DeleteUserCommand(long Id) : IRequest<bool>;
 }

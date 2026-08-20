@@ -1,21 +1,28 @@
-﻿using GashtakUz.Infrastructure.DataBase;
-using MediatR;
+﻿using MediatR;
+using GashtakUz.Domain.Enums;
+using Microsoft.EntityFrameworkCore;
+using GashtakUz.Infrastructure.DataBase;
 
 namespace GashtakUz.Application.Users.Commands.DeleteUser
 {
-    /*public class DeleteUserHandler : IRequestHandler<DeleteUserCommand, long>
+    public class DeleteUserHandler : IRequestHandler<DeleteUserCommand, bool>
     {
         private readonly AppDbContext _context;
         public DeleteUserHandler(AppDbContext context)
         {
             _context = context;
         }
-        public async Task<long> Handle(DeleteUserCommand request, CancellationToken cancellation)
+        public async Task<bool> Handle(DeleteUserCommand request, CancellationToken cancellation)
         {
-            var user = _context.Users.SingleOrDefault(x => x.Id == request.Id);
+            var user = await _context.Users.SingleOrDefaultAsync(x => x.Id == request.Id && x.Status != Status.DELETED, cancellation);
 
             if (user == null)
                 throw new Exception($"User not found : {request.Id}");
+
+            user.Status = Status.DELETED;
+            await _context.SaveChangesAsync(cancellation);
+
+            return true;
         }
-    }*/
+    }
 }
