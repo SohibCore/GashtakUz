@@ -10,6 +10,7 @@ namespace GashtakUz.Domain.Entity
         public long MeetingId { get; set; }
         public long GroupMemberId { get; set; }
         public AttendanceStatus AttendanceStatus { get; set; }
+        public Status Status { get; set; }
         public DateTime? ArrivalTime { get; set; }
         public string? Note { get; set; }
 

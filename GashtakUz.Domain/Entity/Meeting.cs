@@ -9,6 +9,7 @@ namespace GashtakUz.Domain.Entity
         public long GroupId { get; set; }
         public string? Title { get; set; }
         public DateTime ScheduledDate { get; set; }
+        public Status Status { get; set; }
         public MeetingStatus MeetingStatus { get; set; }
 
         public Group Group { get; set; } = null!;

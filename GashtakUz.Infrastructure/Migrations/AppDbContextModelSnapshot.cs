@@ -71,6 +71,11 @@ namespace GashtakUz.Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("NOTE");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
+
                     b.HasKey("Id");
 
                     b.HasIndex("GroupMemberId");
@@ -124,6 +129,11 @@ namespace GashtakUz.Infrastructure.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("NAME");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
+
                     b.HasKey("Id");
 
                     b.ToTable("SYS_GROUP", (string)null);
@@ -169,6 +179,11 @@ namespace GashtakUz.Infrastructure.Migrations
                     b.Property<int>("RoleId")
                         .HasColumnType("integer")
                         .HasColumnName("ROLE_ID");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
 
                     b.Property<long>("UserId")
                         .HasColumnType("bigint")
@@ -227,6 +242,11 @@ namespace GashtakUz.Infrastructure.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("SCHEDULED_DATE");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
+
                     b.Property<string>("Title")
                         .HasColumnType("text")
                         .HasColumnName("TITLE");
@@ -267,6 +287,11 @@ namespace GashtakUz.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AttendanceId")
@@ -300,6 +325,11 @@ namespace GashtakUz.Infrastructure.Migrations
                         .IsUnicode(true)
                         .HasColumnType("numeric")
                         .HasColumnName("LATE_FINE");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
 
                     b.HasKey("Id");
 
@@ -349,6 +379,11 @@ namespace GashtakUz.Infrastructure.Migrations
                         .IsUnicode(true)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("NAME");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
 
                     b.HasKey("Id");
 
@@ -422,6 +457,11 @@ namespace GashtakUz.Infrastructure.Migrations
                         .IsUnicode(true)
                         .HasColumnType("character varying(300)")
                         .HasColumnName("SHORT_NAME");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("STATUS");
 
                     b.Property<string>("UserName")
                         .IsRequired()

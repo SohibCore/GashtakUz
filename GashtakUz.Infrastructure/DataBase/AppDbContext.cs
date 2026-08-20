@@ -9,12 +9,12 @@ namespace GashtakUz.Infrastructure.DataBase
 
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
-        public DbSet<PenaltyRule> PenaltyRules { get; set; }
-        public DbSet<Penalty> Penalties { get; set; }
-        public DbSet<Meeting> Meetings { get; set; }
-        public DbSet<GroupMember> GroupMembers { get; set; }
         public DbSet<Group> Groups { get; set; }
+        public DbSet<Meeting> Meetings { get; set; }
+        public DbSet<Penalty> Penalties { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
+        public DbSet<PenaltyRule> PenaltyRules { get; set; }
+        public DbSet<GroupMember> GroupMembers { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -68,6 +68,10 @@ namespace GashtakUz.Infrastructure.DataBase
                     entity.Property(x => x.ProfileImage)
                     .HasColumnName("PROFILE_IMAGE");
 
+                    entity.Property(x => x.Status)
+                    .HasColumnName("STATUS")
+                    .HasConversion<string>();
+
                     entity.HasMany(x => x.GroupMembers)
                     .WithOne(x => x.User)
                     .HasForeignKey(x => x.UserId)
@@ -97,15 +101,19 @@ namespace GashtakUz.Infrastructure.DataBase
                 .IsUnicode(true)
                 .IsRequired(false);
 
+                entity.Property(x => x.Status)
+                .HasColumnName("STATUS")
+                .HasConversion<string>();
+
                 entity.HasMany(x => x.GroupMembers)
                 .WithOne(x => x.Role)
                 .HasForeignKey(x => x.RoleId)
                 .OnDelete(DeleteBehavior.Restrict);
             });
 
-            modelBuilder.Entity<PenaltyRule>(entity =>
+            modelBuilder.Entity<Group>(entity =>
             {
-                entity.ToTable("SYS_PENALTY_RULE");
+                entity.ToTable("SYS_GROUP");
 
                 entity.HasKey(x => x.Id);
 
@@ -113,19 +121,35 @@ namespace GashtakUz.Infrastructure.DataBase
                 .HasColumnName("ID")
                 .ValueGeneratedOnAdd();
 
-                entity.Property(x => x.AbsenceFine)
-                .HasColumnName("ABSENCE_FINE")
-                .IsUnicode(true);
+                entity.Property(x => x.Name)
+                .HasColumnName("NAME")
+                .HasMaxLength(100);
 
-                entity.Property(x => x.LateFine)
-                .HasColumnName("LATE_FINE")
-                .IsUnicode(true);
+                entity.Property(x => x.Description)
+                .HasColumnName("DESCRIPTION")
+                .HasMaxLength(500)
+                .IsRequired(false);
 
-                entity.Property(x => x.GracePeriodMinutes)
-                .HasColumnName("GRACE_PERIOD_MINUTES");
+                entity.Property(x => x.Image)
+                .HasColumnName("IMAGE")
+                .IsRequired(false);
 
-                entity.HasOne(x => x.Group)
-                .WithMany(x => x.PenaltyRules)
+                entity.Property(x => x.Status)
+                .HasColumnName("STATUS")
+                .HasConversion<string>();
+
+                entity.HasMany(x => x.GroupMembers)
+                .WithOne(x => x.Group)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasMany(x => x.Meetings)
+                .WithOne(x => x.Group)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasMany(x => x.PenaltyRules)
+                .WithOne(x => x.Group)
                 .HasForeignKey(x => x.GroupId)
                 .OnDelete(DeleteBehavior.Restrict);
             });
@@ -153,6 +177,10 @@ namespace GashtakUz.Infrastructure.DataBase
                 entity.Property(x => x.Reason)
                 .HasConversion<string>()
                 .HasMaxLength(50);
+
+                entity.Property(x => x.Status)
+                .HasColumnName("STATUS")
+                .HasConversion<string>();
 
                 entity.HasOne(x => x.Attendance)
                     .WithOne()
@@ -184,6 +212,10 @@ namespace GashtakUz.Infrastructure.DataBase
                 entity.Property(x => x.GroupId)
                 .HasColumnName("GROUP_ID");
 
+                entity.Property(x => x.Status)
+                .HasColumnName("STATUS")
+                .HasConversion<string>();
+
                 entity.HasOne(x => x.Group)
                 .WithMany(x => x.Meetings)
                 .HasForeignKey(x => x.GroupId)
@@ -192,83 +224,6 @@ namespace GashtakUz.Infrastructure.DataBase
                 entity.HasMany(x => x.Attendances)
                 .WithOne(x => x.Meeting)
                 .HasForeignKey(x => x.MeetingId)
-                .OnDelete(DeleteBehavior.Restrict);
-            });
-
-            modelBuilder.Entity<GroupMember>(entity =>
-            {
-                entity.ToTable("SYS_GROUP_MEMBER");
-
-                entity.HasKey(x => x.Id);
-
-                entity.Property(x => x.Id)
-                .HasColumnName("ID")
-                .ValueGeneratedOnAdd();
-
-                entity.Property(x => x.UserId)
-                .HasColumnName("USER_ID");
-
-                entity.Property(x => x.GroupId)
-                .HasColumnName("GROUP_ID");
-
-                entity.Property(x => x.RoleId)
-                .HasColumnName("ROLE_ID");
-
-                entity.Property(x => x.JoinedAt)
-                .HasColumnName("JOINED_AT");
-
-                entity.HasOne(x => x.User)
-                .WithMany(x => x.GroupMembers)
-                .HasForeignKey(x => x.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasOne(x => x.Group)
-                .WithMany(x => x.GroupMembers)
-                .HasForeignKey(x => x.GroupId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasOne(x => x.Role)
-                .WithMany(x => x.GroupMembers)
-                .HasForeignKey(x => x.RoleId)
-                .OnDelete(DeleteBehavior.Restrict);
-            });
-
-            modelBuilder.Entity<Group>(entity =>
-            {
-                entity.ToTable("SYS_GROUP");
-
-                entity.HasKey(x => x.Id);
-
-                entity.Property(x => x.Id)
-                .HasColumnName("ID")
-                .ValueGeneratedOnAdd();
-
-                entity.Property(x => x.Name)
-                .HasColumnName("NAME")
-                .HasMaxLength(100);
-
-                entity.Property(x => x.Description)
-                .HasColumnName("DESCRIPTION")
-                .HasMaxLength(500)
-                .IsRequired(false);
-
-                entity.Property(x => x.Image)
-                .HasColumnName("IMAGE")
-                .IsRequired(false);
-
-                entity.HasMany(x => x.GroupMembers)
-                .WithOne(x => x.Group)
-                .HasForeignKey(x => x.GroupId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasMany(x => x.Meetings)
-                .WithOne(x => x.Group)
-                .HasForeignKey(x => x.GroupId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasMany(x => x.PenaltyRules)
-                .WithOne(x => x.Group)
-                .HasForeignKey(x => x.GroupId)
                 .OnDelete(DeleteBehavior.Restrict);
             });
 
@@ -298,6 +253,10 @@ namespace GashtakUz.Infrastructure.DataBase
                 .HasColumnName("NOTE")
                 .IsRequired(false);
 
+                entity.Property(x => x.Status)
+                .HasColumnName("STATUS")
+                .HasConversion<string>();
+
                 entity.HasOne(x => x.Meeting)
                 .WithMany(x => x.Attendances)
                 .HasForeignKey(x => x.MeetingId)
@@ -306,6 +265,79 @@ namespace GashtakUz.Infrastructure.DataBase
                 entity.HasOne(x => x.GroupMember)
                 .WithMany(x => x.Attendances)
                 .HasForeignKey(x => x.GroupMemberId)
+                .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<PenaltyRule>(entity =>
+            {
+                entity.ToTable("SYS_PENALTY_RULE");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                .HasColumnName("ID")
+                .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.AbsenceFine)
+                .HasColumnName("ABSENCE_FINE")
+                .IsUnicode(true);
+
+                entity.Property(x => x.LateFine)
+                .HasColumnName("LATE_FINE")
+                .IsUnicode(true);
+
+                entity.Property(x => x.Status)
+                 .HasColumnName("STATUS")
+                 .HasConversion<string>();
+
+                entity.Property(x => x.GracePeriodMinutes)
+                .HasColumnName("GRACE_PERIOD_MINUTES");
+
+                entity.HasOne(x => x.Group)
+                .WithMany(x => x.PenaltyRules)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<GroupMember>(entity =>
+            {
+                entity.ToTable("SYS_GROUP_MEMBER");
+
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.Id)
+                .HasColumnName("ID")
+                .ValueGeneratedOnAdd();
+
+                entity.Property(x => x.UserId)
+                .HasColumnName("USER_ID");
+
+                entity.Property(x => x.GroupId)
+                .HasColumnName("GROUP_ID");
+
+                entity.Property(x => x.RoleId)
+                .HasColumnName("ROLE_ID");
+
+                entity.Property(x => x.JoinedAt)
+                .HasColumnName("JOINED_AT");
+
+                entity.Property(x => x.Status)
+                .HasColumnName("STATUS")
+                .HasConversion<string>();
+
+                entity.HasOne(x => x.User)
+                .WithMany(x => x.GroupMembers)
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Group)
+                .WithMany(x => x.GroupMembers)
+                .HasForeignKey(x => x.GroupId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(x => x.Role)
+                .WithMany(x => x.GroupMembers)
+                .HasForeignKey(x => x.RoleId)
                 .OnDelete(DeleteBehavior.Restrict);
             });
         }

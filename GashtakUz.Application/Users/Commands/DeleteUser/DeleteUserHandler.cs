@@ -3,7 +3,7 @@ using MediatR;
 
 namespace GashtakUz.Application.Users.Commands.DeleteUser
 {
-    public class DeleteUserHandler : IRequestHandler<DeleteUserCommand, long>
+    /*public class DeleteUserHandler : IRequestHandler<DeleteUserCommand, long>
     {
         private readonly AppDbContext _context;
         public DeleteUserHandler(AppDbContext context)
@@ -16,8 +16,6 @@ namespace GashtakUz.Application.Users.Commands.DeleteUser
 
             if (user == null)
                 throw new Exception($"User not found : {request.Id}");
-
-
         }
-    }
+    }*/
 }

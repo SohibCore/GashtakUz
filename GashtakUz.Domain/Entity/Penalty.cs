@@ -8,6 +8,7 @@ namespace GashtakUz.Domain.Entity
         public long AttendanceId { get; set; }
         public decimal Amount { get; set; }
         public PenaltyReason Reason { get; set; }
+        public Status Status { get; set; }
         public bool IsPaid { get; set; }
         public DateTime? PaidDate { get; set; }
 

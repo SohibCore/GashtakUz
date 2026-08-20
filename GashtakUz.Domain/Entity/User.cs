@@ -1,4 +1,5 @@
 ﻿using GashtakUz.Domain.Common;
+using GashtakUz.Domain.Enums;
 
 namespace GashtakUz.Domain.Entity
 {
@@ -11,6 +12,7 @@ namespace GashtakUz.Domain.Entity
         public string ShortName { get; set; } = null!;
         public string PhoneNumber { get; set; } = null!;
         public string Email { get; set; } = null!;
+        public Status Status { get; set; }
         public string? ProfileImage { get; set; } = null!;
 
         public ICollection<GroupMember> GroupMembers { get; set; } = new List<GroupMember>();

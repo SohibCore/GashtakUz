@@ -1,4 +1,5 @@
 ﻿using GashtakUz.Domain.Common;
+using GashtakUz.Domain.Enums;
 
 namespace GashtakUz.Domain.Entity
 {
@@ -8,6 +9,7 @@ namespace GashtakUz.Domain.Entity
         public long UserId { get; set; }
         public long GroupId { get; set; }
         public int RoleId { get; set; }
+        public Status Status { get; set; }
         public DateTime JoinedAt { get; set; }
 
         public User User { get; set; } = null!;
