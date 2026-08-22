@@ -35,6 +35,7 @@ namespace GashtakUz.Application.Users.Commands.CreateUser
 
             return new UserDto
             {
+                Id = user.Id,
                 UserName = user.UserName,
                 Password = user.Password,
                 FullName = user.FullName,

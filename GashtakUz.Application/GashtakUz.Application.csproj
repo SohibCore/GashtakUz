@@ -31,12 +31,7 @@
     <Folder Include="Penalties\Commands\" />
     <Folder Include="Penalties\Dtos\" />
     <Folder Include="Penalties\Queries\" />
-    <Folder Include="PenaltyRules\Commands\" />
-    <Folder Include="PenaltyRules\Dtos\" />
     <Folder Include="PenaltyRules\Queries\" />
-    <Folder Include="Roles\Commands\" />
-    <Folder Include="Roles\Dtos\" />
-    <Folder Include="Roles\Queries\" />
   </ItemGroup>
 
   <ItemGroup>

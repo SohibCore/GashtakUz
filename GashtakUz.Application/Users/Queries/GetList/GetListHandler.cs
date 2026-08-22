@@ -18,7 +18,7 @@ namespace GashtakUz.Application.Users.Queries.GetList
         {
             var users = await _context.Users
                 .AsNoTracking()
-                .Where(x => x.Status != Status.DELETED)
+                .Where(x => x.Status != Status.DELETED && x.IsActive == true)
                 .Select(x => new UserListDto
                 {
                     Id = x.Id,

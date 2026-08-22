@@ -15,7 +15,7 @@ namespace GashtakUz.Application.Users.Commands.UpdateUser
         }
         public async Task<UserDto> Handle(UpdateUserCommand request, CancellationToken cancellation)
         {
-            var user = await _context.Users.SingleOrDefaultAsync(x => x.Id == request.dto.Id && x.Status != Status.DELETED);
+            var user = await _context.Users.SingleOrDefaultAsync(x => x.Id == request.dto.Id && x.Status != Status.DELETED && x.IsActive == true, cancellation);
 
             if (user == null)
                 throw new Exception($"User not found : {request.dto.Id}");

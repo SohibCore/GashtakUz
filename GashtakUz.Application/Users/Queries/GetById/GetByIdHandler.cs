@@ -17,7 +17,7 @@ namespace GashtakUz.Application.Users.Queries.GetById
         {
             var user = await _context.Users
                 .AsNoTracking()
-                .Where(x => x.Id == request.Id && x.Status != Status.DELETED)
+                .Where(x => x.Id == request.Id && x.Status != Status.DELETED && x.IsActive == true)
                 .Select(x => new UserDto
                 {
                     Id = x.Id,

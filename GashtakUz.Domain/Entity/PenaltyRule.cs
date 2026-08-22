@@ -1,8 +1,9 @@
-﻿using GashtakUz.Domain.Enums;
+﻿using GashtakUz.Domain.Common;
+using GashtakUz.Domain.Enums;
 
 namespace GashtakUz.Domain.Entity
 {
-    public class PenaltyRule
+    public class PenaltyRule : BaseEntity
     {
         public long Id { get; set; }
         public long GroupId { get; set; }

@@ -14,12 +14,13 @@ namespace GashtakUz.Application.Users.Commands.DeleteUser
         }
         public async Task<bool> Handle(DeleteUserCommand request, CancellationToken cancellation)
         {
-            var user = await _context.Users.SingleOrDefaultAsync(x => x.Id == request.Id && x.Status != Status.DELETED, cancellation);
+            var user = await _context.Users.SingleOrDefaultAsync(x => x.Id == request.Id && x.Status != Status.DELETED && x.IsActive == true, cancellation);
 
             if (user == null)
                 throw new Exception($"User not found : {request.Id}");
 
             user.Status = Status.DELETED;
+            user.IsActive = false;
             await _context.SaveChangesAsync(cancellation);
 
             return true;
