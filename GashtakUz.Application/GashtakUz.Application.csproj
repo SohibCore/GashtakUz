@@ -28,11 +28,6 @@
     <Folder Include="Meetings\Commands\" />
     <Folder Include="Meetings\Dtos\" />
     <Folder Include="Meetings\Queries\" />
-    <Folder Include="Penalties\Commands\CreatePenalty\" />
-    <Folder Include="Penalties\Commands\DeletePenalty\" />
-    <Folder Include="Penalties\Commands\UpdatePanlty\" />
-    <Folder Include="Penalties\Dtos\" />
-    <Folder Include="Penalties\Queries\" />
   </ItemGroup>
 
   <ItemGroup>
