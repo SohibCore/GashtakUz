@@ -1,3 +1,4 @@
+using GashtakUz.Application.Users.Commands.CreateUser;
 using GashtakUz.Infrastructure.DataBase;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,12 +9,17 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-// Add services to the container.
-
+// Swagger ishlash
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+//Mediatr
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(CreateUserCommand).Assembly);
+});
 
 var app = builder.Build();
 
