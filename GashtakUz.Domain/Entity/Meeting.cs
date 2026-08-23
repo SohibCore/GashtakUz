@@ -1,6 +1,5 @@
 ﻿using GashtakUz.Domain.Enums;
 using GashtakUz.Domain.Common;
-using System.ComponentModel.DataAnnotations;
 namespace GashtakUz.Domain.Entity
 {
     public class Meeting : BaseEntity

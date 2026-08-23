@@ -25,6 +25,7 @@ namespace GashtakUz.Application.Penalties.Commands.CreatePenalty
 
                 Status = Domain.Enums.Status.CREATED,
                 CreatedAt = DateTime.UtcNow,
+                IsActive = true,
                 CreateUserId = null
             };
 

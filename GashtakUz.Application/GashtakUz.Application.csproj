@@ -25,9 +25,6 @@
     <Folder Include="Groups\Commands\" />
     <Folder Include="Groups\Dtos\" />
     <Folder Include="Groups\Queries\" />
-    <Folder Include="Meetings\Commands\" />
-    <Folder Include="Meetings\Dtos\" />
-    <Folder Include="Meetings\Queries\" />
   </ItemGroup>
 
   <ItemGroup>

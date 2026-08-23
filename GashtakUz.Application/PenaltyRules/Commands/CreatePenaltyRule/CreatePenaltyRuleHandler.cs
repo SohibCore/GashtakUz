@@ -24,6 +24,7 @@ namespace GashtakUz.Application.PenaltyRules.Commands.CreatePenaltyRule
 
                 Status = Status.CREATED,
                 CreatedAt = DateTime.UtcNow,
+                IsActive = true,
                 CreateUserId = null
             };
 
