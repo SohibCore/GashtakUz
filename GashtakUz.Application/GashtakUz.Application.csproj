@@ -16,15 +16,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Attendances\Commands\" />
-    <Folder Include="Attendances\Dtos\" />
-    <Folder Include="Attendances\Queries\" />
-    <Folder Include="GroupMembers\Commands\" />
-    <Folder Include="GroupMembers\Dtos\" />
-    <Folder Include="GroupMembers\Queries\" />
-    <Folder Include="Groups\Commands\" />
-    <Folder Include="Groups\Dtos\" />
-    <Folder Include="Groups\Queries\" />
+    <Folder Include="Attendances\Queries\GetById\" />
+    <Folder Include="Attendances\Queries\GetList\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -35,8 +35,8 @@ namespace GashtakUz.Application.Meetings.Commands.UpdateMeeting
             if (meeting.ScheduledDate < DateTime.UtcNow && meeting.MeetingStatus == MeetingStatus.Planned)
                 meeting.MeetingStatus = MeetingStatus.Completed;
 
-            meeting.CreateUserId = null;
-            meeting.CreatedAt = DateTime.UtcNow;
+            meeting.ModifiedUserId = null;
+            meeting.ModifiedAt = DateTime.UtcNow;
             await _context.SaveChangesAsync(cancellation);
 
             return new MeetingDto

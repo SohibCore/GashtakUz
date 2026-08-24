@@ -274,9 +274,29 @@ namespace GashtakUz.Infrastructure.Migrations
                     b.Property<long>("AttendanceId")
                         .HasColumnType("bigint");
 
+                    b.Property<long?>("CreateUserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("CREATE_USER_ID");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("CREATED_AT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("IS_ACTIVE");
+
                     b.Property<bool>("IsPaid")
                         .HasColumnType("boolean")
                         .HasColumnName("IS_PAID");
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("MODIFIED_AT");
+
+                    b.Property<long?>("ModifiedUserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("MODIFIED_USER_ID");
 
                     b.Property<DateTime?>("PaidDate")
                         .HasColumnType("timestamp without time zone")
@@ -314,6 +334,14 @@ namespace GashtakUz.Infrastructure.Migrations
                         .HasColumnType("numeric")
                         .HasColumnName("ABSENCE_FINE");
 
+                    b.Property<long?>("CreateUserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("CREATE_USER_ID");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("CREATED_AT");
+
                     b.Property<int>("GracePeriodMinutes")
                         .HasColumnType("integer")
                         .HasColumnName("GRACE_PERIOD_MINUTES");
@@ -321,10 +349,22 @@ namespace GashtakUz.Infrastructure.Migrations
                     b.Property<long>("GroupId")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("IS_ACTIVE");
+
                     b.Property<decimal>("LateFine")
                         .IsUnicode(true)
                         .HasColumnType("numeric")
                         .HasColumnName("LATE_FINE");
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("MODIFIED_AT");
+
+                    b.Property<long?>("ModifiedUserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("MODIFIED_USER_ID");
 
                     b.Property<string>("Status")
                         .IsRequired()

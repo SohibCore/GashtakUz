@@ -53,10 +53,10 @@ namespace GashtakUz.Api.Controllers
         public async Task<ActionResult> Create([FromBody] CreateUserDlDto dto, CancellationToken cancellation)
         {
             var result = await _mediator.Send(new CreateUserCommand(dto), cancellation);
-            return Ok(result);
+            return CreatedAtAction(nameof(Get), new { Id = result.Id }, result);
         }
 
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -71,10 +71,10 @@ namespace GashtakUz.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [HttpDelete("{Id}")]
-        public async Task<ActionResult> Delete([FromBody] long Id, CancellationToken cancellation)
+        public async Task<ActionResult> Delete([FromRoute] long Id, CancellationToken cancellation)
         {
             var result = await _mediator.Send(new DeleteUserCommand(Id), cancellation);
-            return Ok(result);
+            return NoContent();
         }
     }
 }

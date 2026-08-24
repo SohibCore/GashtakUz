@@ -20,7 +20,7 @@ namespace GashtakUz.Application.Penalties.Queries.GetById
                 .Select(x => new PenaltyDto
                 {
                     Id = x.Id,
-                    AttendanceId = x.Id,
+                    AttendanceId = x.AttendanceId,
                     Amount = x.Amount,
                     IsPaid = x.IsPaid,
                     PaidDate = x.PaidDate,

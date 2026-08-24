@@ -16,7 +16,7 @@ namespace GashtakUz.Application.Meetings.Queries.GetById
         {
             var meeting = await _context.Meetings
                 .AsNoTracking()
-                .Where(x => x.Id == request.Id && x.Status == Domain.Enums.Status.DELETED && x.IsActive == true)
+                .Where(x => x.Id == request.Id && x.Status != Domain.Enums.Status.DELETED && x.IsActive == true)
                 .Select(x => new MeetingDto
                 {
                     Id = request.Id,

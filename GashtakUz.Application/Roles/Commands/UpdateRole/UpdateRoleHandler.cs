@@ -20,14 +20,16 @@ namespace GashtakUz.Application.Roles.Commands.UpdateRole
             if (role == null)
                 throw new Exception($"User not found : {request.dto.Id}");
 
-            if (string.IsNullOrWhiteSpace(request.dto.Name))
+            if (!string.IsNullOrWhiteSpace(request.dto.Name))
                 role.Name = request.dto.Name;
-            if (string.IsNullOrWhiteSpace(request.dto.Description))
+            if (!string.IsNullOrWhiteSpace(request.dto.Description))
                 role.Description = request.dto.Description;
 
             role.Status = Status.MODIFIED;
             role.ModifiedAt = DateTime.UtcNow;
             role.ModifiedUserId = null;
+
+            await _context.SaveChangesAsync(cancellation);
 
             return new RoleDto
             {

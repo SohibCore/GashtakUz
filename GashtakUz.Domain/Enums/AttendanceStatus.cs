@@ -2,9 +2,9 @@
 {
     public enum AttendanceStatus
     {
-        Present,
-        Late,
-        Absent,
-        ExcusedAbsent
+        Present, // keldi
+        Late,  // kech keldi
+        Absent, // sababsiz kelmadi
+        ExcusedAbsent //sababli kelmadi
     }
 }

@@ -2,7 +2,6 @@
 using Microsoft.EntityFrameworkCore;
 using GashtakUz.Infrastructure.DataBase;
 using GashtakUz.Application.Meetings.Dtos;
-using GashtakUz.Application.Meetings.Queries.GetById;
 using GashtakUz.Application.Meetings.Queries.ObjectQuery;
 
 namespace GashtakUz.Application.Meetings.Queries.GetList

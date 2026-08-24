@@ -2,5 +2,5 @@
 
 namespace GashtakUz.Application.Meetings.Commands.DeleteMeeting
 {
-    public record DeleteMeetingCommand(int Id) : IRequest<bool>;
+    public record DeleteMeetingCommand(long Id) : IRequest<bool>;
 }
