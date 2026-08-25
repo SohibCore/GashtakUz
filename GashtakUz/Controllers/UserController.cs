@@ -64,6 +64,10 @@ namespace GashtakUz.Api.Controllers
         public async Task<ActionResult> Update([FromBody] UpdateUserDlDto dto, CancellationToken cancellation)
         {
             var result = await _mediator.Send(new UpdateUserCommand(dto), cancellation);
+
+            if (result is null)
+                return NotFound("User not found");
+
             return Ok(result);
         }
 

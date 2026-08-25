@@ -54,7 +54,7 @@ namespace GashtakUz.Api.Controllers
         public async Task<ActionResult> Create([FromBody] CreateRoleDlDto dto, CancellationToken cancellation)
         {
             var result = await _mediator.Send(new CreateRoleCommand(dto), cancellation);
-            return Ok(result);
+            return CreatedAtAction(nameof(Get), new { Id = result.Id }, result);
         }
 
         [ProducesResponseType(StatusCodes.Status204NoContent)]
