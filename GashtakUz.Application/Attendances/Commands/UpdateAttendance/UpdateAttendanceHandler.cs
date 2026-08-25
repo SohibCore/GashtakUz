@@ -1,7 +1,7 @@
-﻿using GashtakUz.Application.Attendances.Dtos;
-using GashtakUz.Infrastructure.DataBase;
-using MediatR;
+﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using GashtakUz.Infrastructure.DataBase;
+using GashtakUz.Application.Attendances.Dtos;
 
 namespace GashtakUz.Application.Attendances.Commands.UpdateAttendance
 {
@@ -19,10 +19,35 @@ namespace GashtakUz.Application.Attendances.Commands.UpdateAttendance
             if (attendance == null)
                 throw new Exception("Attendance not found");
 
-            if(request.dto.MeetingId.HasValue)
+            if (request.dto.MeetingId.HasValue)
                 attendance.MeetingId = request.dto.MeetingId.Value;
 
-            if(request.dto.)
+            if (request.dto.ArrivalTime.HasValue)
+                attendance.ArrivalTime = request.dto.ArrivalTime.Value;
+
+            if (request.dto.GroupMemberId.HasValue)
+                attendance.GroupMemberId = request.dto.GroupMemberId.Value;
+
+            if (request.dto.AttendanceStatus.HasValue)
+                attendance.AttendanceStatus = request.dto.AttendanceStatus.Value;
+
+            if (!string.IsNullOrWhiteSpace(request.dto.Note))
+                attendance.Note = request.dto.Note;
+
+            attendance.ModifiedAt = DateTime.UtcNow;
+            attendance.ModifiedUserId = null;
+
+            await _context.SaveChangesAsync(cancellation);
+
+            return new AttendanceDto
+            {
+                Id = request.dto.Id,
+                MeetingId = attendance.MeetingId,
+                ArrivalTime = attendance.ArrivalTime,
+                GroupMemberId = attendance.GroupMemberId,
+                AttendanceStatus = attendance.AttendanceStatus,
+                Note = attendance.Note,
+            };
         }
     }
 }

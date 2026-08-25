@@ -16,11 +16,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Attendances\Queries\GetById\" />
-    <Folder Include="Attendances\Queries\GetList\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\GashtakUz.Domain\GashtakUz.Domain.csproj" />
     <ProjectReference Include="..\GashtakUz.Infrastructure\GashtakUz.Infrastructure.csproj" />
   </ItemGroup>
