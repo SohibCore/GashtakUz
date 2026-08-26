@@ -2,5 +2,5 @@
 
 namespace GashtakUz.Application.Penalties.Commands.DeletePenalty
 {
-    public record DeletePenaltyCommand(int Id) : IRequest<bool>;
+    public record DeletePenaltyCommand(long Id) : IRequest<bool>;
 }
