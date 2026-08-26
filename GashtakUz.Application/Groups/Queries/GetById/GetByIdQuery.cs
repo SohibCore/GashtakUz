@@ -3,5 +3,5 @@ using GashtakUz.Application.Groups.Dtos;
 
 namespace GashtakUz.Application.Groups.Queries.GetById
 {
-    public record GetByIdQuery(int Id) : IRequest<GroupDto>;
+    public record GetByIdQuery(long Id) : IRequest<GroupDto>;
 }

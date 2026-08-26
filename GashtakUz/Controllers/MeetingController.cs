@@ -1,11 +1,11 @@
-﻿using GashtakUz.Application.Meetings.Commands.CreateMeeting;
-using GashtakUz.Application.Meetings.Commands.DeleteMeeting;
-using GashtakUz.Application.Meetings.Commands.UpdateMeeting;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using GashtakUz.Application.Meetings.Dtos;
 using GashtakUz.Application.Meetings.Queries.GetById;
 using GashtakUz.Application.Meetings.Queries.GetList;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
+using GashtakUz.Application.Meetings.Commands.CreateMeeting;
+using GashtakUz.Application.Meetings.Commands.DeleteMeeting;
+using GashtakUz.Application.Meetings.Commands.UpdateMeeting;
 
 namespace GashtakUz.Api.Controllers
 {
@@ -72,6 +72,9 @@ namespace GashtakUz.Api.Controllers
             return Ok(result);
         }
 
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [HttpDelete("{Id}")]
         public async Task<ActionResult> Delete([FromRoute] long Id, CancellationToken cancellation)
         {

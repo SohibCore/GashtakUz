@@ -27,6 +27,46 @@ class GashtakApi {
   final http.Client _client;
   final String baseUrl;
 
+  Future<UserDto> login({
+    required String phoneNumber,
+    required String password,
+  }) async {
+    final List<UserDto> users;
+    try {
+      users = await getUsers();
+    } catch (_) {
+      throw const ApiException('Telefon raqam yoki parol notogri', 401);
+    }
+    final normalizedPhone = _normalizePhone(phoneNumber);
+
+    for (final user in users) {
+      if (_normalizePhone(user.phoneNumber) == normalizedPhone &&
+          user.password == password) {
+        return user;
+      }
+    }
+
+    throw const ApiException('Telefon raqam yoki parol notogri', 401);
+  }
+
+  Future<UserDto> register({
+    required String fullName,
+    required String phoneNumber,
+    required String password,
+  }) {
+    final normalizedPhone = _normalizePhone(phoneNumber);
+    return createUser(
+      CreateUserDto(
+        userName: normalizedPhone,
+        password: password,
+        fullName: fullName.trim(),
+        shortName: _shortName(fullName),
+        phoneNumber: phoneNumber.trim(),
+        email: '$normalizedPhone@gashtakuz.local',
+      ),
+    );
+  }
+
   Future<List<UserDto>> getUsers({String? userName, String? fullName}) async {
     final json = await _getList(
       'User/GetList',
@@ -129,4 +169,19 @@ class GashtakApi {
         : response.body.replaceAll('"', '');
     throw ApiException(message, response.statusCode);
   }
+}
+
+String _normalizePhone(String value) {
+  return value.replaceAll(RegExp(r'[^0-9+]'), '');
+}
+
+String _shortName(String fullName) {
+  final parts = fullName
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((part) => part.isNotEmpty)
+      .toList();
+  if (parts.isEmpty) return 'User';
+  if (parts.length == 1) return parts.first;
+  return '${parts.first[0]}${parts[1][0]}'.toUpperCase();
 }

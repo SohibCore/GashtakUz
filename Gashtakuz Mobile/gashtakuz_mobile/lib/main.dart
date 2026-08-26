@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'src/api/gashtak_api.dart';
-import 'src/screens/home_screen.dart';
+import 'src/screens/auth_screen.dart';
 import 'src/theme/app_theme.dart';
 
 void main() {
@@ -19,7 +19,7 @@ class GashtakUzApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'GashtakUz',
       theme: buildAppTheme(),
-      home: HomeScreen(api: api),
+      home: AuthScreen(api: api),
     );
   }
 }
