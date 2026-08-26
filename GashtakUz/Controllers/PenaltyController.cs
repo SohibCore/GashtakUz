@@ -1,11 +1,11 @@
-﻿using GashtakUz.Application.Penalties.Commands.CreatePenalty;
-using GashtakUz.Application.Penalties.Commands.DeletePenalty;
-using GashtakUz.Application.Penalties.Commands.UpdatePanlty;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using GashtakUz.Application.Penalties.Dtos;
 using GashtakUz.Application.Penalties.Queries.GetById;
 using GashtakUz.Application.Penalties.Queries.GetList;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
+using GashtakUz.Application.Penalties.Commands.UpdatePanlty;
+using GashtakUz.Application.Penalties.Commands.CreatePenalty;
+using GashtakUz.Application.Penalties.Commands.DeletePenalty;
 
 namespace GashtakUz.Api.Controllers
 {

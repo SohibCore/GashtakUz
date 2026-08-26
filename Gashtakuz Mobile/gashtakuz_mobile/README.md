@@ -15,16 +15,16 @@ http://10.0.2.2:5090/api
 ```
 
 That works for Android Emulator when the backend runs on host port `5090`.
-For another device or platform, run with:
+For a real Android/iOS device, run with:
 
 ```bash
 flutter run --dart-define=API_BASE_URL=http://YOUR_HOST:5090/api
 ```
 
-Before running for the first time, let Flutter create platform folders if they are missing:
+If Android/iOS platform folders are missing, recreate only those platforms:
 
 ```bash
-flutter create .
+flutter create --platforms=android,ios .
 flutter pub get
 flutter run
 ```
